@@ -1,0 +1,37 @@
+version: '3.8'
+
+# ==============================================================================
+# VOLUMES: Defines a named volume for persistent data storage
+# ==============================================================================
+volumes:
+  pgadmin_data:
+    name: pgadmin_data  # Persistent storage for pgAdmin's internal configuration
+
+# ==============================================================================
+# SERVICES: Defines the PgAdmin container
+# ==============================================================================
+services:
+  pgadmin:
+    container_name: pgadmin
+    image: dpage/pgadmin4:latest
+    restart: always
+    environment:
+      # Required for initial login
+      PGADMIN_DEFAULT_EMAIL: admin@pgadmin.dev
+      PGADMIN_DEFAULT_PASSWORD: admin
+    ports:
+      - "5050:80"  # Map host port 5050 to container port 80
+    volumes:
+      - pgadmin_data:/var/lib/pgadmin  # Persist configuration files
+    # IMPORTANT: You must manually create the network if using this file alone, 
+    # or rely on the network from your other compose file.
+    networks:
+      - keycloak_network
+
+# ==============================================================================
+# NETWORKS: Defines the network needed to connect to your Postgres container
+# ==============================================================================
+networks:
+  keycloak_network:
+    external: true
+    name: keycloak-postgres_keycloak_network  # Use the exact network name from your environment

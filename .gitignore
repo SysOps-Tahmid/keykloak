@@ -1,0 +1,9 @@
+# Ignore all Keycloak, Postgres, and PgAdmin data volumes
+data/
+
+
+# Ignore Docker related files
+*.log
+*.pid
+*.sock
+
